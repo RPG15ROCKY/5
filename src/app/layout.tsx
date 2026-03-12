@@ -1,12 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { RouteProvider } from "@/providers/router-provider";
 import { Theme } from "@/providers/theme";
 import "@/styles/globals.css";
 import { cx } from "@/utils/cx";
 
-const inter = Inter({
-    subsets: ["latin"],
+const inter = localFont({
+    src: [
+        {
+            path: "./fonts/InterVariable.woff2",
+            style: "normal",
+        },
+        {
+            path: "./fonts/InterVariable-Italic.woff2",
+            style: "italic",
+        },
+    ],
     display: "swap",
     variable: "--font-inter",
 });
